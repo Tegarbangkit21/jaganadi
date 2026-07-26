@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-id="JagaNadi — Melindungi Setiap Jemaah Sebelum Heatstroke Terjadi" data-en="JagaNadi — Protecting Every Pilgrim Before Heat Stroke Happens">JagaNadi — Melindungi Setiap Jemaah Sebelum Heatstroke Terjadi</title>
+  <meta name="description" data-id="JagaNadi adalah gelang pintar yang membaca suhu tubuh, detak jantung, dan kontak kulit secara real-time, memberikan jemaah Haji dan Umrah, petugas, serta tim medis peringatan dini sebelum heatstroke terjadi." data-en="JagaNadi is an AI-powered wearable that reads body temperature, heart rate, and skin contact in real time, giving Hajj and Umrah pilgrims, organizers, and medical teams an early warning before heat stroke happens." content="JagaNadi adalah gelang pintar yang membaca suhu tubuh, detak jantung, dan kontak kulit secara real-time, memberikan jemaah Haji dan Umrah, petugas, serta tim medis peringatan dini sebelum heatstroke terjadi." />
+  <meta name="keywords" content="JagaNadi, gelang Haji, pemantau kesehatan Umrah, pencegahan heatstroke, gelang pintar, keselamatan jemaah, sensor kesehatan BLE" />
+  <meta name="author" content="JagaNadi" />
+  <link rel="canonical" href="https://jaganadi.example.com/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="JagaNadi" />
+  <meta property="og:title" data-id="JagaNadi — Melindungi Setiap Jemaah Sebelum Heatstroke Terjadi" data-en="JagaNadi — Protecting Every Pilgrim Before Heat Stroke Happens" content="JagaNadi — Melindungi Setiap Jemaah Sebelum Heatstroke Terjadi" />
+  <meta property="og:description" data-id="Gelang pintar yang mendeteksi risiko heat stress hingga 15 menit sebelum gejala muncul, dibangun untuk skala Haji dan Umrah." data-en="An AI-powered wearable that detects heat-stress risk up to 15 minutes before symptoms appear, built for the scale of Hajj and Umrah." content="Gelang pintar yang mendeteksi risiko heat stress hingga 15 menit sebelum gejala muncul, dibangun untuk skala Haji dan Umrah." />
+  <meta property="og:image" content="assets/images/og-cover.svg" />
+  <meta property="og:url" content="https://jaganadi.example.com/" />
+  <meta property="og:locale" content="id_ID" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" data-id="JagaNadi — Melindungi Setiap Jemaah Sebelum Heatstroke Terjadi" data-en="JagaNadi — Protecting Every Pilgrim Before Heat Stroke Happens" content="JagaNadi — Melindungi Setiap Jemaah Sebelum Heatstroke Terjadi" />
+  <meta name="twitter:description" data-id="Gelang pintar peringatan dini untuk keselamatan jemaah Haji &amp; Umrah." data-en="AI-powered early warning wearable for Hajj &amp; Umrah pilgrim safety." content="Gelang pintar peringatan dini untuk keselamatan jemaah Haji &amp; Umrah." />
+  <meta name="twitter:image" content="assets/images/og-cover.svg" />
+
+  <!-- Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "JagaNadi",
+    "description": "Gelang pemantau kesehatan berbasis sensor yang mendeteksi risiko heatstroke secara dini bagi jemaah Haji dan Umrah.",
+    "brand": { "@type": "Brand", "name": "JagaNadi" },
+    "category": "Wearable medical monitoring device"
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo-mark.svg" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind (CDN / play build — see README for production build notes) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emerald: { DEFAULT: '#0D5C4B', dark: '#07241D', light: '#13816A', tint: '#E8F3F0' },
+            gold: { DEFAULT: '#C9A227', light: '#E8D9A8' },
+            ink: '#1A1A1A',
+            graytint: '#F8F9FA',
+            risk: { green: '#16A34A', yellow: '#D97706', red: '#DC2626' }
+          },
+          fontFamily: {
+            display: ['Poppins', 'ui-sans-serif', 'sans-serif'],
+            body: ['Inter', 'ui-sans-serif', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 8px 32px rgba(13,92,75,0.08), 0 2px 8px rgba(13,92,75,0.05)',
+            card: '0 4px 24px rgba(13,92,75,0.07)'
+          },
+          borderRadius: { xl2: '28px' }
+        }
+      }
+    };
+  </script>
+
+  <!-- AOS scroll animation -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+
+  <!-- Lucide icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="font-body text-ink bg-white antialiased">
+
+  <a href="#main" class="skip-link" data-id="Lewati ke konten" data-en="Skip to content">Lewati ke konten</a>
+
+  <!-- NAVBAR -->
+<header id="navbar" class="nav-bar fixed top-0 inset-x-0 z-50 transition-all duration-300">
+  
+<!-- Perubahan pada div pembungkus dan tag img -->
+<div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+  <img src="assets/images/header-bg.svg" 
+       alt="" 
+       class="w-full h-full object-cover object-right opacity-80" />
+</div>
+
+  <nav class="max-w-7xl mx-auto px-6 lg:px-8 h-20 flex items-center justify-between relative z-10">
+    <a href="#home" class="flex items-center shrink-0" aria-label="JagaNadi home">
+       <img src="assets/images/logo-full.svg" alt="JagaNadi" class="h-[45px] md:h-[60px] w-auto" />
+    </a>
+
+      <ul class="hidden lg:flex items-center gap-10 font-display text-[15px] font-medium text-ink/80">
+        <li><a href="#home" class="nav-link" data-id="Beranda" data-en="Home">Beranda</a></li>
+        <li><a href="#about" class="nav-link" data-id="Tentang" data-en="About">Tentang</a></li>
+        <li><a href="#technology" class="nav-link" data-id="Teknologi" data-en="Technology">Teknologi</a></li>
+        <li><a href="#features" class="nav-link" data-id="Fitur" data-en="Features">Fitur</a></li>
+        <li><a href="#impact" class="nav-link" data-id="Dampak" data-en="Impact">Dampak</a></li>
+        <li><a href="#team" class="nav-link" data-id="Tim" data-en="Team">Tim</a></li>
+        <li><a href="#contact" class="nav-link" data-id="Kontak" data-en="Contact">Kontak</a></li>
+      </ul>
+
+      <div class="hidden lg:flex items-center gap-3">
+        <button id="langToggle" type="button" class="lang-toggle" aria-label="Switch language">
+          <span class="lang-toggle-option is-active" data-lang-opt="id">ID</span>
+          <span class="lang-toggle-divider">/</span>
+          <span class="lang-toggle-option" data-lang-opt="en">EN</span>
+        </button>
+        <a href="#contact" class="btn-primary" data-id="Minta Demo" data-en="Request a Demo">Minta Demo</a>
+      </div>
+
+      <div class="lg:hidden flex items-center gap-1">
+        <button id="langToggleMobile" type="button" class="lang-toggle lang-toggle-mobile" aria-label="Switch language">
+          <span class="lang-toggle-option is-active" data-lang-opt="id">ID</span>
+          <span class="lang-toggle-divider">/</span>
+          <span class="lang-toggle-option" data-lang-opt="en">EN</span>
+        </button>
+        <button id="menuToggle" class="p-2 -mr-2 text-emerald-dark" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <i data-lucide="menu" class="w-7 h-7" id="menuIconOpen"></i>
+          <i data-lucide="x" class="w-7 h-7 hidden" id="menuIconClose"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="lg:hidden hidden mobile-menu">
+      <ul class="flex flex-col gap-1 px-6 py-4 font-display text-base font-medium text-ink">
+        <li><a href="#home" class="mobile-nav-link" data-id="Beranda" data-en="Home">Beranda</a></li>
+        <li><a href="#about" class="mobile-nav-link" data-id="Tentang" data-en="About">Tentang</a></li>
+        <li><a href="#technology" class="mobile-nav-link" data-id="Teknologi" data-en="Technology">Teknologi</a></li>
+        <li><a href="#features" class="mobile-nav-link" data-id="Fitur" data-en="Features">Fitur</a></li>
+        <li><a href="#impact" class="mobile-nav-link" data-id="Dampak" data-en="Impact">Dampak</a></li>
+        <li><a href="#team" class="mobile-nav-link" data-id="Tim" data-en="Team">Tim</a></li>
+        <li><a href="#contact" class="mobile-nav-link" data-id="Kontak" data-en="Contact">Kontak</a></li>
+        <li class="pt-2"><a href="#contact" class="btn-primary inline-block w-full text-center" data-id="Minta Demo" data-en="Request a Demo">Minta Demo</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+<!-- HERO -->
+<section id="home" class="relative overflow-hidden pt-36 pb-24 lg:pt-44 lg:pb-32">
+  
+  <!-- Elemen SVG Background (Ditambahkan di sini) -->
+<!-- Elemen Background dengan Overlay Hitam -->
+<div class="absolute inset-0 z-0 pointer-events-none">
+  <!-- 1. Gambar SVG -->
+  <img src="assets/images/hero-bg.svg" alt="" class="w-full h-full object-cover object-bottom opacity-40" />
+  
+  <!-- 2. Overlay Gradasi Hitam (Ini kuncinya!) -->
+  <div class="absolute inset-0 bg-gradient-to-t from-emerald-dark via-emerald-dark/60 to-transparent"></div>
+</div>
+
+  <!-- Konten Hero (Wajib diberi relative z-10 agar di atas background) -->
+  <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10 grid lg:grid-cols-2 gap-16 items-center">
+    
+    <!-- Bagian Blob tetap ada sebagai hiasan tambahan -->
+    <div class="hero-blob hero-blob-1" aria-hidden="true"></div>
+    <div class="hero-blob hero-blob-2" aria-hidden="true"></div>
+
+    <!-- Copy (Teks) -->
+    <div data-aos="fade-up">
+      <span class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        <span data-id="Proteksi Panas Proaktif untuk Jemaah" data-en="Proactive Heat Safety for Pilgrims">Proteksi Panas Proaktif untuk Jemaah</span>
+      </span>
+
+      <h1 class="mt-6 font-display font-extrabold text-[2.5rem] leading-[1.08] sm:text-5xl lg:text-[3.4rem] text-emerald-dark tracking-tight" data-id="Mengurangi 40% Risiko Heatstroke Jemaah" data-en="Cutting Pilgrims&rsquo; Heat Stroke Risk by 40%">
+        Mengurangi 40% Risiko Heatstroke Jemaah
+      </h1>
+
+      <p class="mt-6 text-lg text-white/80 max-w-xl leading-relaxed" data-id="Gelang pintar berbasis sensor medis yang memantau kondisi tubuh jemaah Haji &amp; Umrah secara real-time. Memberikan peringatan dini agar tim medis bisa bertindak sebelum krisis terjadi." data-en="A smart, medical-sensor-based wearable that monitors the body condition of Hajj &amp; Umrah pilgrims in real time &mdash; giving an early warning so medical teams can act before a crisis happens.">
+        Gelang pintar berbasis sensor medis yang memantau kondisi tubuh jemaah Haji & Umrah secara real-time. Memberikan peringatan dini agar tim medis bisa bertindak sebelum krisis terjadi.
+      </p>
+
+      <div class="mt-9 flex flex-wrap items-center gap-4">
+        <a href="#showcase" class="btn-primary group">
+          <i data-lucide="eye" class="w-5 h-5"></i>
+          <span data-id="Lihat Produk" data-en="View Product">Lihat Produk</span>
+        </a>
+        <a href="#contact" class="btn-secondary">
+          <span data-id="Hubungi Kami" data-en="Contact Us">Hubungi Kami</span>
+          <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+        </a>
+      </div>
+
+      <!-- Statistik Hero -->
+      <!-- Statistik Hero (Warna diubah menjadi putih) -->
+      <div class="mt-12 grid grid-cols-3 gap-4 max-w-lg">
+        <div class="stat-chip">
+          <!-- Mengubah angka menjadi putih (text-white) -->
+          <span class="stat-chip-value text-white">
+            <span data-counter data-target="40">0</span><span class="text-gold">%</span>
+          </span>
+          <!-- Mengubah label menjadi putih transparan (text-white/70) -->
+          <span class="stat-chip-label text-white/70" data-id="Penurunan Risiko" data-en="Risk Reduction">Penurunan Risiko</span>
+        </div>
+        
+        <div class="stat-chip">
+          <span class="stat-chip-value text-white">
+            &lt;<span data-counter data-target="3">0</span><span class="text-gold" data-id="mnt" data-en="min">mnt</span>
+          </span>
+          <span class="stat-chip-label text-white/70" data-id="Respons SOS" data-en="SOS Dispatch">Respons SOS</span>
+        </div>
+        
+        <div class="stat-chip">
+          <span class="stat-chip-value text-white">
+            <span data-counter data-target="15">0</span><span class="text-gold" data-id="mnt" data-en="min">mnt</span>
+          </span>
+          <span class="stat-chip-label text-white/70" data-id="Peringatan Dini" data-en="Early Warning">Peringatan Dini</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visual -->
+    <div class="relative flex justify-center lg:justify-end" data-aos="fade-up" data-aos-delay="150">
+      <div id="heroParallax" class="relative w-full max-w-sm">
+        <div class="device-glow" aria-hidden="true"></div>
+        <img src="assets/images/jam.svg" alt="JagaNadi wearable device" class="relative z-10 w-full floating-device" />
+        
+        <!-- Glass cards (Tetap di sini) -->
+        <div class="glass-card glass-card-a" data-depth="20">
+          <i data-lucide="heart-pulse" class="w-4 h-4 text-risk-red"></i>
+          <div><p class="glass-card-label" data-id="Detak jantung" data-en="Heart rate">Detak jantung</p><p class="glass-card-value">78 BPM</p></div>
+        </div>
+        <div class="glass-card glass-card-b" data-depth="-18">
+          <span class="risk-dot risk-dot-green"></span>
+          <div><p class="glass-card-label" data-id="Tingkat risiko" data-en="Risk level">Tingkat risiko</p><p class="glass-card-value" data-id="Aman" data-en="Safe">Aman</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <!-- ABOUT / COMPANY PROFILE -->
+    <section id="about" class="section-pad bg-white">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="max-w-2xl" data-aos="fade-up">
+          <span class="eyebrow"><span class="eyebrow-dot"></span><span data-id="Profil Perusahaan" data-en="Company Profile">Profil Perusahaan</span></span>
+          <h2 class="section-title mt-5" data-id="Siapa Kita: Tim JagaNadi" data-en="Who We Are: The JagaNadi Team">Siapa Kita: Tim JagaNadi</h2>
+          <p class="section-lead mt-5" data-id="JagaNadi hadir karena satu pertanyaan mendasar: mengapa kita harus menunggu jemaah jatuh untuk bertindak? Kami berkomitmen mengubah penanganan keselamatan Haji dan Umrah dari reaktif menjadi preventif." data-en="JagaNadi exists because of one fundamental question: why do we wait for a pilgrim to collapse before acting? We are committed to turning Hajj and Umrah safety from reactive into preventive.">
+            JagaNadi hadir karena satu pertanyaan mendasar: Mengapa kita harus menunggu jemaah jatuh untuk bertindak? Kami berkomitmen mengubah penanganan keselamatan Haji dan Umrah dari reaktif menjadi preventif.
+          </p>
+        </div>
+
+        <!-- Mission / Vision / Stage -->
+        <div class="mt-14 grid md:grid-cols-3 gap-6">
+          <div class="profile-card" data-aos="fade-up">
+            <div class="profile-card-icon"><i data-lucide="compass" class="w-5 h-5"></i></div>
+            <h3 class="profile-card-title" data-id="Misi" data-en="Mission">Misi</h3>
+            <p class="profile-card-text" data-id="Menjadikan ibadah Haji dan Umrah lebih aman melalui deteksi dini heatstroke berbasis sensor, intervensi cepat, dan teknologi yang tepat guna bagi jemaah lansia." data-en="Making Hajj and Umrah safer through sensor-based early heat-stroke detection, rapid intervention, and appropriate technology for elderly pilgrims.">Menjadikan ibadah Haji dan Umrah lebih aman dengan teknologi preventif, bukan sekadar penanganan reaktif.</p>
+          </div>
+          <div class="profile-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="profile-card-icon"><i data-lucide="eye" class="w-5 h-5"></i></div>
+            <h3 class="profile-card-title" data-id="Visi" data-en="Vision">Visi</h3>
+            <p class="profile-card-text" data-id="Menjadi solusi preventif pertama di Indonesia untuk menurunkan risiko heatstroke jemaah haji lansia melalui inovasi lokal yang terpercaya." data-en="To become Indonesia&rsquo;s first preventive solution for reducing heat-stroke risk among elderly Hajj pilgrims through trusted local innovation.">Zero heatstroke untuk seluruh pilgrims (jemaah) dari kawasan ASEAN pada tahun 2030.</p>
+          </div>
+          <div class="profile-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="profile-card-icon"><i data-lucide="rocket" class="w-5 h-5"></i></div>
+            <h3 class="profile-card-title" data-id="Tahap Startup" data-en="Startup Stage">Tahap Startup</h3>
+            <p class="profile-card-text" data-id="Tahap concept development dan prototype design. Kami digerakkan oleh 3 anggota tim inti dengan rencana pilot project 1.000 unit pada musim haji 1448H/2027M." data-en="Concept development and prototype design stage. We are driven by a core team of 3 members, with a pilot project of 1,000 units planned for the 1448H/2027 Hajj season.">Tahap Pre-seed. Kami digerakkan oleh 3 anggota tim solid dengan prototipe yang siap divalidasi.</p>
+          </div>
+        </div>
+
+        <!-- Values (Disesuaikan jadi 3 Nilai Utama) -->
+        <div class="mt-10 grid sm:grid-cols-3 gap-5">
+          <div class="value-card" data-aos="fade-up">
+            <i data-lucide="shield-alert" class="w-5 h-5 text-emerald"></i>
+            <h4 class="value-card-title" data-id="Keselamatan Utama" data-en="Safety First">Keselamatan Utama</h4>
+            <p class="value-card-text" data-id="Keselamatan dan perlindungan jemaah adalah prioritas utama di setiap keputusan kami." data-en="The safety and protection of pilgrims is the top priority behind every decision we make.">Keselamatan dan perlindungan jemaah adalah prioritas utama di setiap keputusan kami.</p>
+          </div>
+          <div class="value-card" data-aos="fade-up" data-aos-delay="80">
+            <i data-lucide="bar-chart-2" class="w-5 h-5 text-emerald"></i>
+            <h4 class="value-card-title" data-id="Berbasis Data" data-en="Data-Driven">Berbasis Data</h4>
+            <p class="value-card-text" data-id="Pemantauan akurat berdasarkan data sensor biometrik real-time, bukan asumsi." data-en="Accurate monitoring based on real-time biometric sensor data &mdash; not assumptions.">Pemantauan akurat berdasarkan data sensor biometrik real-time, bukan asumsi.</p>
+          </div>
+          <div class="value-card" data-aos="fade-up" data-aos-delay="160">
+            <i data-lucide="users" class="w-5 h-5 text-emerald"></i>
+            <h4 class="value-card-title" data-id="Berorientasi Manusia" data-en="Human-Centered">Berorientasi Manusia</h4>
+            <p class="value-card-text" data-id="Desain yang berfokus pada kenyamanan jemaah, terutama lansia, tanpa menambah beban di tanah suci." data-en="Designed around pilgrim comfort, especially the elderly, without adding any burden in the holy land.">Desain yang berfokus pada kenyamanan jemaah tanpa menambah beban di tanah suci.</p>
+          </div>
+        </div>
+
+        <!-- Timeline -->
+        <div class="mt-20" data-aos="fade-up">
+          <h3 class="font-display font-semibold text-xl text-emerald-dark mb-10" data-id="Perjalanan kami sejauh ini" data-en="How we got here">Perjalanan kami sejauh ini</h3>
+          <div class="timeline">
+            <div class="timeline-item">
+              <span class="timeline-index">01</span>
+              <p class="timeline-year">2025</p>
+              <h4 class="timeline-title" data-id="Riset &amp; studi lapangan" data-en="Research &amp; field study">Riset &amp; studi lapangan</h4>
+              <p class="timeline-text" data-id="Mempelajari kasus heatstroke jemaah Indonesia, termasuk tragedi Alm. Bapak Firdaus Ahlan, sebagai titik awal validasi masalah." data-en="Studied heat-stroke cases among Indonesian pilgrims, including the tragedy of the late Mr. Firdaus Ahlan, as the starting point for validating the problem.">Mempelajari kasus heatstroke jemaah Indonesia, termasuk tragedi Alm. Bapak Firdaus Ahlan, sebagai titik awal validasi masalah.</p>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-index">02</span>
+              <p class="timeline-year">2025&ndash;2026</p>
+              <h4 class="timeline-title" data-id="Konsep &amp; rancangan produk" data-en="Concept &amp; product design">Konsep &amp; rancangan produk</h4>
+              <p class="timeline-text" data-id="Merancang gelang JagaNadi dengan sensor suhu tubuh, detak jantung (PPG), tombol SOS, LED indikator risiko, dan QR data jemaah." data-en="Designed the JagaNadi band with body-temperature and heart-rate (PPG) sensors, an SOS button, a risk-indicator LED, and a pilgrim QR data tag.">Merancang gelang JagaNadi dengan sensor suhu tubuh, detak jantung (PPG), tombol SOS, LED indikator risiko, dan QR data jemaah.</p>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-index">03</span>
+              <p class="timeline-year">2026</p>
+              <h4 class="timeline-title" data-id="Mockup &amp; skema produk" data-en="Mockup &amp; product schematic">Mockup &amp; skema produk</h4>
+              <p class="timeline-text" data-id="Menyelesaikan mockup gelang, komponen utama, serta alur monitoring dan alert &mdash; siap menuju tahap prototipe fisik." data-en="Completed the band mockup, core components, and the monitoring &amp; alert flow &mdash; ready to move into physical prototyping.">Menyelesaikan mockup gelang, komponen utama, serta alur monitoring dan alert &mdash; siap menuju tahap prototipe fisik.</p>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-index">04</span>
+              <p class="timeline-year">2026&ndash;2027</p>
+              <h4 class="timeline-title" data-id="Inkubasi &amp; pilot project" data-en="Incubation &amp; pilot project">Inkubasi &amp; pilot project</h4>
+              <p class="timeline-text" data-id="Mempresentasikan JagaNadi pada Digital Entrepreneurship Challenge &amp; Incubation 2026, menuju pilot project 1.000 unit pada musim haji 1448H/2027M." data-en="Presenting JagaNadi at the Digital Entrepreneurship Challenge &amp; Incubation 2026, heading toward a 1,000-unit pilot project for the 1448H/2027 Hajj season.">Mempresentasikan JagaNadi pada Digital Entrepreneurship Challenge &amp; Incubation 2026, menuju pilot project 1.000 unit pada musim haji 1448H/2027M.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROBLEM & SOLUTION -->
+    <section class="section-pad bg-graytint">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-16">
+
+          <!-- Problem -->
+          <div data-aos="fade-up">
+            <span class="eyebrow eyebrow-muted"><span class="eyebrow-dot eyebrow-dot-muted"></span><span data-id="Masalahnya" data-en="The problem">Masalahnya</span></span>
+            <h2 class="section-title mt-5" data-id="Heatstroke tidak menunggu diagnosis" data-en="Heat stroke doesn&rsquo;t wait for a diagnosis">Heatstroke tidak menunggu diagnosis</h2>
+            <p class="section-lead mt-4" data-id="Saat gejala mulai terlihat, tubuh jemaah sering sudah berjuang selama beberapa menit &mdash; dan di tengah kerumunan jutaan orang, bisa jadi tidak ada yang menyadarinya tepat waktu." data-en="By the time symptoms are visible, the body has often already been in distress for several minutes &mdash; and in a crowd of millions, no one may notice in time.">Saat gejala mulai terlihat, tubuh jemaah sering sudah berjuang selama beberapa menit &mdash; dan di tengah kerumunan jutaan orang, bisa jadi tidak ada yang menyadarinya tepat waktu.</p>
+
+            <div class="mt-9 space-y-4">
+              <div class="problem-row">
+                <div class="problem-icon"><i data-lucide="thermometer" class="w-5 h-5"></i></div>
+                <div>
+                  <h4 class="problem-title" data-id="Suhu ekstrem" data-en="Extreme heat">Suhu ekstrem</h4>
+                  <p class="problem-text" data-id="Suhu puncak Makkah konsisten mencapai 45&ndash;50°C pada jam 09.00&ndash;15.00 WAS, saat jemaah berjalan berjam-jam di tengah kepadatan." data-en="Peak temperatures in Makkah consistently reach 45&ndash;50°C between 9am&ndash;3pm local time, while pilgrims walk for hours in dense crowds.">Hajj and Umrah often take place in temperatures above 40°C, with pilgrims walking for hours in dense crowds.</p>
+                </div>
+              </div>
+              <div class="problem-row">
+                <div class="problem-icon"><i data-lucide="users" class="w-5 h-5"></i></div>
+                <div>
+                  <h4 class="problem-title" data-id="Kerumunan massal" data-en="Mass crowds">Kerumunan massal</h4>
+                  <p class="problem-text" data-id="Rasio petugas dan jemaah di lapangan sangat tidak berimbang &mdash; 1 petugas untuk lebih dari 100 jemaah &mdash; membuat patroli manual sulit mengawasi setiap individu." data-en="The field officer-to-pilgrim ratio is highly unbalanced &mdash; one officer for over 100 pilgrims &mdash; making it nearly impossible for manual patrols to watch every individual.">Millions of pilgrims move together, making it nearly impossible for medical teams to watch every individual.</p>
+                </div>
+              </div>
+              <div class="problem-row">
+                <div class="problem-icon"><i data-lucide="clock" class="w-5 h-5"></i></div>
+                <div>
+                  <h4 class="problem-title" data-id="Respons terlambat" data-en="Delayed response">Respons terlambat</h4>
+                  <p class="problem-text" data-id="Heatstroke bisa memburuk dalam hitungan menit dari gejala ringan ke gagal organ &mdash; saat sudah terlihat, biasanya sudah jadi kondisi gawat darurat." data-en="Heat stroke can escalate within minutes from mild symptoms to organ failure &mdash; by the time it&rsquo;s visible, it&rsquo;s already a medical emergency.">Heat stroke can escalate within minutes &mdash; by the time it's visible, it's already a medical emergency.</p>
+                </div>
+              </div>
+              <div class="problem-row">
+                <div class="problem-icon"><i data-lucide="activity" class="w-5 h-5"></i></div>
+                <div>
+                  <h4 class="problem-title" data-id="Risiko tersembunyi" data-en="Hidden risk">Risiko tersembunyi</h4>
+                  <p class="problem-text" data-id="Jemaah lansia sering &ldquo;menahan&rdquo; gejala awal karena fokus ibadah atau tidak mau merepotkan petugas &mdash; padahal tanda vital sudah naik jauh sebelum disadari." data-en="Elderly pilgrims often &ldquo;hold back&rdquo; early symptoms out of devotion or reluctance to trouble officers &mdash; even though vital signs have already risen well before anyone notices.">Vital signs rise long before the pilgrim — or anyone around them — notices something is wrong.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+<!-- Solution -->
+          <div data-aos="fade-up" data-aos-delay="120">
+            <div class="solution-card">
+              <span class="eyebrow"><span class="eyebrow-dot"></span><span data-id="Alur Kerja Sistem Elektronik" data-en="Electronic System Workflow">Alur Kerja Sistem Elektronik</span></span>
+              <h3 class="font-display font-semibold text-2xl text-emerald-dark mt-4" data-id="Dari sensor tubuh ke respons cepat" data-en="From body sensors to rapid response">Dari sensor tubuh ke respons cepat</h3>
+              <p class="text-ink/65 mt-3 leading-relaxed" data-id="JagaNadi bekerja melalui 6 langkah alur elektronik yang mulus, menganalisis data secara real-time dan memberi peringatan ke jemaah maupun tim respons." data-en="JagaNadi operates through a seamless 6-step electronic workflow, analyzing real-time data and alerting both the pilgrim and the response team.">JagaNadi operates through a seamless 6-step electronic workflow, analyzing real-time data and alerting both the pilgrim and the response team.</p>
+
+              <!-- mini flow -->
+              <div class="mt-8 flow-row">
+                <div class="flow-step" title="A. Jamaah Memakai Gelang" data-title-id="A. Jamaah Memakai Gelang" data-title-en="A. Pilgrim Wears the Band">
+                  <div class="flow-icon"><i data-lucide="user" class="w-5 h-5"></i></div>
+                  <p class="flow-label" data-id="Pakai" data-en="Wear">Pakai</p>
+                </div>
+                <i data-lucide="arrow-right" class="flow-arrow"></i>
+                <div class="flow-step" title="B. Sensor Membaca Kondisi Tubuh" data-title-id="B. Sensor Membaca Kondisi Tubuh" data-title-en="B. Sensors Read Body Condition">
+                  <div class="flow-icon"><i data-lucide="activity" class="w-5 h-5"></i></div>
+                  <p class="flow-label" data-id="Deteksi" data-en="Sense">Deteksi</p>
+                </div>
+                <i data-lucide="arrow-right" class="flow-arrow"></i>
+                <div class="flow-step" title="C. Mikrokontroler Menganalisis Data" data-title-id="C. Mikrokontroler Menganalisis Data" data-title-en="C. Microcontroller Analyzes Data">
+                  <div class="flow-icon"><i data-lucide="cpu" class="w-5 h-5"></i></div>
+                  <p class="flow-label" data-id="Analisis" data-en="Analyze">Analisis</p>
+                </div>
+                <i data-lucide="arrow-right" class="flow-arrow"></i>
+                <div class="flow-step" title="D. Indikator & Getaran Memberi Peringatan" data-title-id="D. Indikator &amp; Getaran Memberi Peringatan" data-title-en="D. Indicator &amp; Vibration Alert">
+                  <div class="flow-icon"><i data-lucide="bell-ring" class="w-5 h-5"></i></div>
+                  <p class="flow-label" data-id="Peringatkan" data-en="Warn">Peringatkan</p>
+                </div>
+                <i data-lucide="arrow-right" class="flow-arrow"></i>
+                <div class="flow-step" title="E. Sinyal BLE / SOS Dikirim" data-title-id="E. Sinyal BLE / SOS Dikirim" data-title-en="E. BLE / SOS Signal Sent">
+                  <div class="flow-icon"><i data-lucide="bluetooth" class="w-5 h-5"></i></div>
+                  <p class="flow-label" data-id="Kirim" data-en="Transmit">Kirim</p>
+                </div>
+                <i data-lucide="arrow-right" class="flow-arrow"></i>
+                <div class="flow-step" title="F. Petugas Merespons Cepat" data-title-id="F. Petugas Merespons Cepat" data-title-en="F. Officer Responds Quickly">
+                  <div class="flow-icon"><i data-lucide="shield-check" class="w-5 h-5"></i></div>
+                  <p class="flow-label" data-id="Respons" data-en="Respond">Respons</p>
+                </div>
+              </div>
+
+              <!-- workflow highlights -->
+              <div class="mt-9 space-y-3">
+                <div class="ba-row ba-after">
+                  <i data-lucide="droplets" class="w-4 h-4"></i>
+                  <div>
+                    <p class="ba-label" data-id="Peringatan Jemaah (Pencegahan)" data-en="Pilgrim Alert (Prevention)">Peringatan Jemaah (Pencegahan)</p>
+                    <p class="ba-text" data-id="LED berubah warna dan motor getar mengingatkan jemaah untuk minum air setiap 20&ndash;30 menit." data-en="The LED changes color and a vibration motor gently reminds the pilgrim to drink water every 20&ndash;30 minutes.">LED changes color and a vibration motor gently reminds the pilgrim to drink water every 20 minutes.</p>
+                  </div>
+                </div>
+                <div class="ba-row ba-before">
+                  <i data-lucide="siren" class="w-4 h-4"></i>
+                  <div>
+                    <p class="ba-label" data-id="Peringatan Petugas (Darurat)" data-en="Officer Alert (Emergency)">Peringatan Petugas (Darurat)</p>
+                    <p class="ba-text" data-id="Jika risiko tinggi terdeteksi atau tombol SOS ditekan, notifikasi terkirim melalui gateway sehingga petugas bisa membantu sebelum jemaah jatuh." data-en="If high risk is detected or SOS is pressed, a notification is sent via gateway so officers can help before the pilgrim collapses.">If a high risk is detected or SOS is pressed, a notification is sent via Gateway so officers can help before collapse.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+<!-- PRODUCT SHOWCASE (PRODUK & KEUNGGULAN) -->
+    <section id="showcase" class="section-pad bg-white">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="max-w-2xl mx-auto text-center" data-aos="fade-up">
+          <span class="eyebrow mx-auto"><span class="eyebrow-dot"></span><span data-id="Produk &amp; Keunggulan" data-en="Product &amp; Advantages">Produk &amp; Keunggulan</span></span>
+          <h2 class="section-title mt-5" data-id="Kenapa JagaNadi Lebih Unggul" data-en="Why JagaNadi Stands Out">Kenapa JagaNadi Lebih Unggul</h2>
+          <p class="section-lead mt-4 mx-auto" data-id="3 Keunggulan Utama: deteksi dini hingga 15 menit sebelum heatstroke, desain super nyaman (sekitar 28&ndash;35 gram), dan data kondisi jemaah yang langsung terhubung ke dashboard petugas medis." data-en="3 key advantages: early detection up to 15 minutes before heat stroke, an ultra-comfortable design (around 28&ndash;35 grams), and pilgrim condition data streamed directly to the medical officer&rsquo;s dashboard.">3 Keunggulan Utama: Deteksi dini 15 menit sebelum heatstroke, desain super nyaman (hanya 35 gram), dan data kondisi jemaah yang langsung terhubung ke layar petugas medis.</p>
+        </div>
+
+        <div class="mt-14 grid lg:grid-cols-[1fr_280px] gap-8 items-start">
+          <div class="showcase-frame" data-aos="zoom-in">
+            <img id="showcaseImg" src="assets/images/wearable-front.svg" alt="JagaNadi wearable — front view" class="w-full h-full object-contain transition-transform duration-500" loading="lazy" />
+          </div>
+
+          <!-- Tambahkan overflow-x-auto, w-full, dan pb-2 (untuk jarak scrollbar) di sini -->
+          <div class="flex flex-row lg:flex-col gap-3 overflow-x-auto w-full pb-2" data-aos="fade-up" data-aos-delay="100">
+            <!-- Tambahkan shrink-0 di setiap button agar tidak menyusut tertekan -->
+            <button class="showcase-tab is-active shrink-0" data-img="assets/images/wearable-front.svg" data-caption-id="Tampak Depan &mdash; Tampilan simpel dengan tombol SOS" data-caption-en="Front View &mdash; Simple look with an SOS button">
+              <i data-lucide="square" class="w-4 h-4"></i> <span data-id="Depan" data-en="Front">Depan</span>
+            </button>
+            <button class="showcase-tab shrink-0" data-img="assets/images/wearable-side.svg" data-caption-id="Tampak Samping &mdash; Desain ergonomis dan tanpa gesekan" data-caption-en="Side Profile &mdash; Ergonomic, friction-free design">
+              <i data-lucide="move-horizontal" class="w-4 h-4"></i> <span data-id="Samping" data-en="Side">Samping</span>
+            </button>
+            <button class="showcase-tab shrink-0" data-img="assets/images/wearable-back.svg" data-caption-id="Tampak Belakang &mdash; Pelat sensor kontak langsung dengan kulit" data-caption-en="Back View &mdash; Sensor plate in direct skin contact">
+              <i data-lucide="circle-dot" class="w-4 h-4"></i> <span data-id="Belakang" data-en="Back">Belakang</span>
+            </button>
+            <button class="showcase-tab shrink-0" data-img="assets/images/wearable-internal.svg" data-caption-id="Bagian Dalam JagaNadi &mdash; Komponen sensor medis presisi" data-caption-en="Inside JagaNadi &mdash; Precision medical sensor components">
+              <i data-lucide="layers" class="w-4 h-4"></i> <span data-id="Internal" data-en="Internal">Internal</span>
+            </button>
+          </div>
+        </div>
+
+        <p id="showcaseCaption" class="text-center text-sm text-ink/55 mt-4" data-id="Tampak Depan &mdash; Tampilan simpel dengan tombol SOS" data-en="Front View &mdash; Simple look with an SOS button">Tampak Depan — Tampilan simpel dengan tombol SOS</p>
+
+        <!-- Spesifikasi Singkat Berdasarkan Permintaan -->
+        <div class="mt-12 flex flex-wrap justify-center gap-3" data-aos="fade-up">
+          <span class="spec-chip"><i data-lucide="activity" class="w-3.5 h-3.5"></i> <span data-id="Sensor Pemantau Medis" data-en="Medical Monitoring Sensor">Sensor Pemantau Medis</span></span>
+          <span class="spec-chip"><i data-lucide="battery-charging" class="w-3.5 h-3.5"></i> <span data-id="Baterai 7+ Hari" data-en="7+ Day Battery">Baterai 7+ Hari</span></span>
+          <span class="spec-chip"><i data-lucide="droplets" class="w-3.5 h-3.5"></i> <span data-id="Tahan Air (IP67/SATM)" data-en="Waterproof (IP67/SATM)">Tahan Air (IP67/SATM)</span></span>
+          <span class="spec-chip"><i data-lucide="feather" class="w-3.5 h-3.5"></i> <span data-id="Ringan, ±28 Gram" data-en="Lightweight, ~28 Grams">Ringan, ±28 Gram</span></span>
+        </div>
+      </div>
+    </section>
+    <!-- TECHNOLOGY -->
+    <section id="technology" class="section-pad bg-emerald-dark relative overflow-hidden">
+      <div class="tech-mesh" aria-hidden="true"></div>
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 relative">
+        <div class="max-w-2xl mx-auto text-center" data-aos="fade-up">
+          <span class="eyebrow eyebrow-on-dark mx-auto"><span class="eyebrow-dot"></span><span data-id="Teknologi" data-en="Technology">Teknologi</span></span>
+          <h2 class="section-title text-white mt-5" data-id="Sembilan sistem, bekerja sebagai satu" data-en="Nine systems, working as one">Sembilan sistem, bekerja sebagai satu</h2>
+          <p class="section-lead section-lead-on-dark mt-4 mx-auto" data-id="Setiap sensor di JagaNadi mengalirkan datanya ke satu mesin risiko &mdash; sehingga yang diterima jemaah dan tim medis adalah satu sinyal yang jelas, bukan sembilan angka terpisah." data-en="Every sensor on JagaNadi feeds a single risk engine &mdash; so what reaches the pilgrim and the medical team is one clear signal, not nine separate numbers.">Setiap sensor di JagaNadi mengalirkan datanya ke satu mesin risiko &mdash; sehingga yang diterima jemaah dan tim medis adalah satu sinyal yang jelas, bukan sembilan angka terpisah.</p>
+        </div>
+
+        <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="tech-card" data-aos="fade-up">
+            <div class="tech-icon"><i data-lucide="thermometer" class="w-5 h-5"></i></div>
+            <h3 class="tech-title" data-id="Sensor suhu tubuh" data-en="Temperature sensor">Sensor suhu tubuh</h3>
+            <p class="tech-text" data-id="Sensor suhu tanpa sentuh membaca suhu kulit secara terus-menerus untuk menangkap tanda paling awal dari heat stress." data-en="A contactless sensor continuously reads skin temperature to catch the earliest signs of heat stress.">Continuously reads skin temperature to catch the earliest signs of heat stress.</p>
+          </div>
+          <div class="tech-card" data-aos="fade-up" data-aos-delay="60">
+            <div class="tech-icon"><i data-lucide="heart-pulse" class="w-5 h-5"></i></div>
+            <h3 class="tech-title" data-id="Sensor detak jantung" data-en="Heart rate sensor">Sensor detak jantung</h3>
+            <p class="tech-text" data-id="Sensor PPG optik melacak tren detak jantung yang berubah sebelum gejala muncul." data-en="Optical PPG sensing tracks heart-rate trends that shift before symptoms appear.">Optical sensing tracks heart-rate trends that shift before symptoms appear.</p>
+          </div>
+          <div class="tech-card" data-aos="fade-up" data-aos-delay="120">
+            <div class="tech-icon"><i data-lucide="bluetooth" class="w-5 h-5"></i></div>
+            <h3 class="tech-title" data-id="Konektivitas BLE" data-en="BLE connectivity">Konektivitas BLE</h3>
+            <p class="tech-text" data-id="Bluetooth hemat energi mengalirkan data vital ke gateway dan dashboard petugas, dengan edge computing untuk koneksi yang terbatas." data-en="Low-energy Bluetooth streams vitals to a gateway and the officer dashboard, with edge computing to handle limited connectivity.">Low-energy Bluetooth streams vitals to a companion app and organizer dashboard.</p>
+          </div>
+          <div class="tech-card" data-aos="fade-up" data-aos-delay="180">
+            <div class="tech-icon"><i data-lucide="siren" class="w-5 h-5"></i></div>
+            <h3 class="tech-title" data-id="Tombol SOS" data-en="SOS button">Tombol SOS</h3>
+            <p class="tech-text" data-id="Satu tekanan mengirim peringatan instan beserta data vital jemaah ke petugas dalam waktu kurang dari 1 menit." data-en="One press sends an instant alert with the pilgrim&rsquo;s vitals to officers in under one minute.">One press sends an instant alert with the pilgrim's live location and vitals.</p>
+          </div>
+          <div class="tech-card" data-aos="fade-up" data-aos-delay="240">
+            <div class="tech-icon"><i data-lucide="gauge" class="w-5 h-5"></i></div>
+            <h3 class="tech-title" data-id="Akselerometer" data-en="Accelerometer">Akselerometer</h3>
+            <p class="tech-text" data-id="Mendeteksi jatuh, diam terlalu lama, atau gerakan tidak biasa yang bisa menandakan jemaah sedang dalam kesulitan." data-en="Detects falls, prolonged stillness, or unusual movement that may signal distress.">Detects falls, prolonged stillness, or unusual movement that may signal distress.</p>
+          </div>
+          <div class="tech-card" data-aos="fade-up" data-aos-delay="300">
+            <div class="tech-icon"><i data-lucide="battery-charging" class="w-5 h-5"></i></div>
+            <h3 class="tech-title" data-id="Baterai" data-en="Battery">Baterai</h3>
+            <p class="tech-text" data-id="Sel Li-Po yang dapat diisi ulang, dirancang tahan minimal 7 hari tanpa perlu charge selama puncak ibadah haji." data-en="A rechargeable Li-Po cell built to last at least 7 days without recharging during the peak of Hajj activity.">A sealed, rechargeable cell built to last a full day of pilgrimage activity.</p>
+          </div>
+          <div class="tech-card" data-aos="fade-up">
+            <div class="tech-icon"><i data-lucide="droplets" class="w-5 h-5"></i></div>
+            <h3 class="tech-title" data-id="Tahan air" data-en="Waterproof">Tahan air</h3>
+            <p class="tech-text" data-id="Casing tersegel (IP67/SATM) tahan keringat, air wudu, dan hujan tiba-tiba tanpa mengganggu fungsinya." data-en="Sealed housing (IP67/SATM rated) withstands sweat, wudu water, and sudden rain without failing.">Sealed housing withstands sweat, wudu, and sudden rain without failing.</p>
+          </div>
+          <div class="tech-card" data-aos="fade-up" data-aos-delay="60">
+            <div class="tech-icon"><i data-lucide="flame" class="w-5 h-5"></i></div>
+            <h3 class="tech-title" data-id="Tahan panas" data-en="Heat resistance">Tahan panas</h3>
+            <p class="tech-text" data-id="Komponen dirancang tetap bekerja stabil hingga suhu 45°C, sesuai kondisi terik langsung di Makkah dan Madinah." data-en="Components are rated to keep working reliably at temperatures up to 45°C, matching direct desert sun in Makkah and Madinah.">Components are rated to keep working reliably even under direct desert sun.</p>
+          </div>
+          <div class="tech-card" data-aos="fade-up" data-aos-delay="120">
+            <div class="tech-icon"><i data-lucide="activity" class="w-5 h-5"></i></div>
+            <h3 class="tech-title" data-id="Pemantauan real-time" data-en="Real-time monitoring">Pemantauan real-time</h3>
+            <p class="tech-text" data-id="Aliran data berkelanjutan, bukan sekadar potret sesaat &mdash; sehingga risiko tertangkap saat baru mulai naik." data-en="A continuous stream, not a snapshot &mdash; so risk is caught as it&rsquo;s rising.">A continuous stream, not a snapshot — so risk is caught as it's rising.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features" class="section-pad bg-white">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="max-w-2xl mx-auto text-center" data-aos="fade-up">
+          <span class="eyebrow mx-auto"><span class="eyebrow-dot"></span><span data-id="Fitur" data-en="Features">Fitur</span></span>
+          <h2 class="section-title mt-5" data-id="Dirancang untuk jemaah, bukan untuk laboratorium" data-en="Designed around the pilgrim, not the lab">Dirancang untuk jemaah, bukan untuk laboratorium</h2>
+          <p class="section-lead mt-4 mx-auto" data-id="Setiap fitur ada untuk menghilangkan hambatan &mdash; bagi orang yang memakainya, dan tim yang bertanggung jawab atas mereka." data-en="Every feature exists to remove friction &mdash; for the person wearing it, and the team responsible for them.">Setiap fitur ada untuk menghilangkan hambatan &mdash; bagi orang yang memakainya, dan tim yang bertanggung jawab atas mereka.</p>
+        </div>
+
+        <div class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="feature-card" data-aos="fade-up">
+            <div class="feature-icon"><i data-lucide="alarm-clock" class="w-5 h-5"></i></div>
+            <h3 class="feature-title" data-id="Peringatan dini 15 menit" data-en="15-minute early warning">Peringatan dini 15 menit</h3>
+            <p class="feature-text" data-id="Peringatan sebelum gejala muncul &mdash; cukup waktu untuk benar-benar bertindak." data-en="An alert before symptoms surface &mdash; enough time to actually act.">An alert before symptoms surface — enough time to actually act.</p>
+          </div>
+          <div class="feature-card" data-aos="fade-up" data-aos-delay="60">
+            <div class="feature-icon"><i data-lucide="feather" class="w-5 h-5"></i></div>
+            <h3 class="feature-title" data-id="Ringan" data-en="Lightweight">Ringan</h3>
+            <p class="feature-text" data-id="Dengan bobot hanya sekitar 28 gram, jemaah lupa sedang memakainya dalam hitungan menit." data-en="At only around 28g, pilgrims forget they&rsquo;re wearing it within minutes.">At just 18g, pilgrims forget they're wearing it within minutes.</p>
+          </div>
+          <div class="feature-card" data-aos="fade-up" data-aos-delay="120">
+            <div class="feature-icon"><i data-lucide="droplets" class="w-5 h-5"></i></div>
+            <h3 class="feature-title" data-id="Tahan air" data-en="Waterproof">Tahan air</h3>
+            <p class="feature-text" data-id="Siap menghadapi keringat, hujan tiba-tiba, dan air wudu &mdash; tanpa terkecuali." data-en="Ready for sweat, sudden rain, and ritual washing &mdash; no exceptions.">Ready for sweat, sudden rain, and ritual washing — no exceptions.</p>
+          </div>
+          <div class="feature-card" data-aos="fade-up" data-aos-delay="180">
+            <div class="feature-icon"><i data-lucide="stethoscope" class="w-5 h-5"></i></div>
+            <h3 class="feature-title" data-id="Sensor medis-grade" data-en="Medical-grade sensors">Sensor medis-grade</h3>
+            <p class="feature-text" data-id="Dibangun berdasarkan sensor yang terinformasi klinis, bukan kira-kira ala perangkat fitness konsumen." data-en="Built on clinically-informed sensing, not consumer fitness-tracker guesswork.">Built on clinically-informed sensing, not consumer fitness-tracker guesswork.</p>
+          </div>
+          <div class="feature-card" data-aos="fade-up">
+            <div class="feature-icon"><i data-lucide="battery-charging" class="w-5 h-5"></i></div>
+            <h3 class="feature-title" data-id="Dapat diisi ulang" data-en="Rechargeable">Dapat diisi ulang</h3>
+            <p class="feature-text" data-id="Sekali isi, tahan musim haji penuh &mdash; gelang ini reusable hingga 4 kali musim haji, tanpa baterai sekali pakai." data-en="One charge can last the whole Hajj season &mdash; reusable for up to 4 Hajj seasons, with no disposable batteries.">One charge, one full day of activity — no disposable batteries at scale.</p>
+          </div>
+          <div class="feature-card" data-aos="fade-up" data-aos-delay="60">
+            <div class="feature-icon"><i data-lucide="radio-tower" class="w-5 h-5"></i></div>
+            <h3 class="feature-title" data-id="Jaringan gateway BLE" data-en="BLE gateway network">Jaringan gateway BLE</h3>
+            <p class="feature-text" data-id="Terhubung ke gateway lokal sehingga petugas dapat memantau seluruh kloter secara bersamaan." data-en="Connects to local gateways so officers can monitor entire groups at scale.">Connects to local gateways so organizers can monitor groups at scale.</p>
+          </div>
+          <div class="feature-card" data-aos="fade-up" data-aos-delay="120">
+            <div class="feature-icon"><i data-lucide="siren" class="w-5 h-5"></i></div>
+            <h3 class="feature-title" data-id="SOS darurat" data-en="Emergency SOS">SOS darurat</h3>
+            <p class="feature-text" data-id="Satu tekanan memanggil bantuan, lengkap dengan data vital jemaah saat itu." data-en="One press summons help with the pilgrim&rsquo;s current vitals attached.">One press summons help with exact location and live vitals attached.</p>
+          </div>
+          <div class="feature-card" data-aos="fade-up" data-aos-delay="180">
+            <div class="feature-icon"><i data-lucide="heart-handshake" class="w-5 h-5"></i></div>
+            <h3 class="feature-title" data-id="Nyaman untuk jemaah lansia" data-en="Comfortable for elderly pilgrims">Nyaman untuk jemaah lansia</h3>
+            <p class="feature-text" data-id="Tanpa layar sentuh dan minim tombol yang membingungkan &mdash; dirancang untuk jemaah yang paling rentan." data-en="No touchscreen and minimal confusing buttons &mdash; designed for the most vulnerable pilgrims.">A soft strap with no buttons to fumble — designed for the most vulnerable.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUSTAINABILITY / IMPACT -->
+    <section id="impact" class="section-pad bg-emerald-tint">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="max-w-2xl mx-auto text-center" data-aos="fade-up">
+          <span class="eyebrow mx-auto"><span class="eyebrow-dot"></span><span data-id="Dampak" data-en="Impact">Dampak</span></span>
+          <h2 class="section-title mt-5" data-id="Dampak yang lebih dari sekadar gelang" data-en="Impact beyond the wrist">Dampak yang lebih dari sekadar gelang</h2>
+          <p class="section-lead mt-4 mx-auto" data-id="JagaNadi dibangun untuk melindungi jemaah, mengurangi beban tim medis, dan menekan penggunaan perangkat sekali pakai &mdash; pada skala yang dibutuhkan Haji dan Umrah." data-en="JagaNadi is built to protect pilgrims, reduce strain on medical teams, and cut down on disposable hardware &mdash; at the scale Hajj and Umrah demand.">JagaNadi dibangun untuk melindungi jemaah, mengurangi beban tim medis, dan menekan penggunaan perangkat sekali pakai &mdash; pada skala yang dibutuhkan Haji dan Umrah.</p>
+        </div>
+
+        <div class="mt-14 grid md:grid-cols-3 gap-6">
+          <div class="impact-card" data-aos="fade-up">
+            <div class="impact-icon"><i data-lucide="users" class="w-5 h-5"></i></div>
+            <h3 class="impact-title" data-id="Dampak sosial" data-en="Social impact">Dampak sosial</h3>
+            <p class="impact-text" data-id="Melindungi jemaah paling rentan &mdash; lansia dan penderita komorbid &mdash; tanpa perlu ponsel atau mempelajari teknologi baru." data-en="Protects the most vulnerable pilgrims &mdash; the elderly and those with comorbidities &mdash; without requiring a phone or new technology to learn.">Protects the most vulnerable pilgrims — elderly travelers and those with chronic conditions — without requiring a phone or new technology to learn.</p>
+          </div>
+          <div class="impact-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="impact-icon"><i data-lucide="leaf" class="w-5 h-5"></i></div>
+            <h3 class="impact-title" data-id="Dampak lingkungan" data-en="Environmental impact">Dampak lingkungan</h3>
+            <p class="impact-text" data-id="Perangkat reusable yang bisa dipakai hingga 4 musim haji menggantikan alat pemantau sekali pakai dan mengurangi pengiriman ambulans yang tidak perlu." data-en="A reusable device, good for up to 4 Hajj seasons, replaces disposable monitoring tools and reduces unnecessary emergency-vehicle dispatch.">A rechargeable, reusable device replaces disposable monitoring tools and reduces unnecessary emergency-vehicle dispatch.</p>
+          </div>
+          <div class="impact-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="impact-icon"><i data-lucide="hospital" class="w-5 h-5"></i></div>
+            <h3 class="impact-title" data-id="Dampak kesehatan" data-en="Healthcare impact">Dampak kesehatan</h3>
+            <p class="impact-text" data-id="Memberikan rumah sakit lapangan dan tim medis peringatan lebih awal dan terprioritas &mdash; bukan kasus yang baru datang setelah memburuk." data-en="Gives field hospitals and medical teams earlier, prioritized alerts &mdash; instead of cases that arrive after they&rsquo;ve already escalated.">Gives field hospitals and medical teams earlier, prioritized alerts — instead of cases that arrive after they've already escalated.</p>
+          </div>
+        </div>
+
+        <!-- Impact numbers -->
+        <div class="mt-12 grid sm:grid-cols-3 gap-6" data-aos="fade-up">
+          <div class="impact-number">
+            <p class="impact-number-value"><span data-counter data-target="15">0</span><span data-id="mnt" data-en="min">mnt</span></p>
+            <p class="impact-number-label" data-id="Peringatan lebih awal, sejak dirancang" data-en="Earlier alert, by design">Peringatan lebih awal, sejak dirancang</p>
+          </div>
+          <div class="impact-number">
+            <p class="impact-number-value"><span data-counter data-target="0">0</span></p>
+            <p class="impact-number-label" data-id="Baterai sekali pakai per unit, per musim" data-en="Single-use batteries per unit, per season">Baterai sekali pakai per unit, per musim</p>
+          </div>
+          <div class="impact-number">
+            <p class="impact-number-value"><span data-counter data-target="1">0</span>.000+</p>
+            <p class="impact-number-label" data-id="Unit pilot project ditargetkan pada 2027" data-en="Pilot units targeted by 2027">Unit pilot project ditargetkan pada 2027</p>
+          </div>
+        </div>
+
+        <!-- SDGs -->
+        <div class="mt-12 flex flex-wrap justify-center gap-3" data-aos="fade-up">
+          <span class="sdg-chip" style="--sdg-color:#4C9F38" data-id="SDG 3 — Kehidupan Sehat &amp; Sejahtera" data-en="SDG 3 — Good Health &amp; Well-being">SDG 3 — Kehidupan Sehat &amp; Sejahtera</span>
+          <span class="sdg-chip" style="--sdg-color:#FD6925" data-id="SDG 9 — Industri, Inovasi &amp; Infrastruktur" data-en="SDG 9 — Industry, Innovation &amp; Infrastructure">SDG 9 — Industri, Inovasi &amp; Infrastruktur</span>
+          <span class="sdg-chip" style="--sdg-color:#FD9D24" data-id="SDG 11 — Kota &amp; Komunitas Berkelanjutan" data-en="SDG 11 — Sustainable Cities &amp; Communities">SDG 11 — Kota &amp; Komunitas Berkelanjutan</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY JAGANADI -->
+    <section class="section-pad bg-white">
+      <div class="max-w-6xl mx-auto px-6 lg:px-8">
+        <div class="max-w-2xl mx-auto text-center" data-aos="fade-up">
+          <span class="eyebrow mx-auto"><span class="eyebrow-dot"></span><span data-id="Kenapa JagaNadi" data-en="Why JagaNadi">Kenapa JagaNadi</span></span>
+          <h2 class="section-title mt-5" data-id="Cara berbeda untuk mengawasi kerumunan" data-en="A different way to watch over a crowd">Cara berbeda untuk mengawasi kerumunan</h2>
+          <p class="section-lead mt-4 mx-auto" data-id="Pengawasan tradisional bergantung pada kepekaan orang untuk menyadari tepat waktu. JagaNadi menghilangkan faktor tebak-tebakan itu." data-en="Traditional monitoring relies on people noticing in time. JagaNadi removes the guesswork.">Pengawasan tradisional bergantung pada kepekaan orang untuk menyadari tepat waktu. JagaNadi menghilangkan faktor tebak-tebakan itu.</p>
+        </div>
+
+        <div class="mt-12 overflow-x-auto" data-aos="fade-up" data-aos-delay="100">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th class="compare-th-label"></th>
+                <th class="compare-th" data-id="Pengawasan tradisional" data-en="Traditional monitoring">Pengawasan tradisional</th>
+                <th class="compare-th compare-th-highlight">
+                  <img src="assets/images/logo-mark.svg" alt="" class="w-5 h-5 inline-block mr-1.5 -mt-0.5" loading="lazy" />JagaNadi
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="compare-row-label" data-id="Waktu deteksi" data-en="Detection timing">Waktu deteksi</td>
+                <td class="compare-cell"><i data-lucide="x" class="w-4 h-4 text-risk-red"></i><span data-id="Reaktif — setelah gejala muncul" data-en="Reactive — after symptoms appear">Reaktif — setelah gejala muncul</span></td>
+                <td class="compare-cell compare-cell-highlight"><i data-lucide="check" class="w-4 h-4 text-emerald"></i><span data-id="Berkelanjutan — hingga 15 menit lebih awal" data-en="Continuous — up to 15 min earlier">Berkelanjutan — hingga 15 menit lebih awal</span></td>
+              </tr>
+              <tr>
+                <td class="compare-row-label" data-id="Cakupan" data-en="Coverage">Cakupan</td>
+                <td class="compare-cell"><i data-lucide="x" class="w-4 h-4 text-risk-red"></i><span data-id="Terbatas pada pos medis &amp; petugas keliling" data-en="Limited to medical posts &amp; roaming staff">Terbatas pada pos medis &amp; petugas keliling</span></td>
+                <td class="compare-cell compare-cell-highlight"><i data-lucide="check" class="w-4 h-4 text-emerald"></i><span data-id="Setiap jemaah yang memakainya, secara bersamaan" data-en="Every pilgrim wearing one, simultaneously">Setiap jemaah yang memakainya, secara bersamaan</span></td>
+              </tr>
+              <tr>
+                <td class="compare-row-label" data-id="Mobilitas" data-en="Mobility">Mobilitas</td>
+                <td class="compare-cell"><i data-lucide="x" class="w-4 h-4 text-risk-red"></i><span data-id="Pos tetap atau radio genggam" data-en="Fixed stations or handheld radios">Pos tetap atau radio genggam</span></td>
+                <td class="compare-cell compare-cell-highlight"><i data-lucide="check" class="w-4 h-4 text-emerald"></i><span data-id="Dipakai di pergelangan tangan — ikut bergerak dengan jemaah" data-en="Worn on the wrist — moves with the pilgrim">Dipakai di pergelangan tangan — ikut bergerak dengan jemaah</span></td>
+              </tr>
+              <tr>
+                <td class="compare-row-label" data-id="Konektivitas" data-en="Connectivity">Konektivitas</td>
+                <td class="compare-cell"><i data-lucide="x" class="w-4 h-4 text-risk-red"></i><span data-id="Bergantung pada sinyal seluler" data-en="Relies on cellular signal">Bergantung pada sinyal seluler</span></td>
+                <td class="compare-cell compare-cell-highlight"><i data-lucide="check" class="w-4 h-4 text-emerald"></i><span data-id="Mesh BLE, tetap berfungsi tanpa sinyal seluler" data-en="BLE mesh, works without cellular coverage">Mesh BLE, tetap berfungsi tanpa sinyal seluler</span></td>
+              </tr>
+              <tr>
+                <td class="compare-row-label" data-id="Respons darurat" data-en="Emergency response">Respons darurat</td>
+                <td class="compare-cell"><i data-lucide="x" class="w-4 h-4 text-risk-red"></i><span data-id="Orang sekitar harus mencari bantuan" data-en="Bystander must locate help">Orang sekitar harus mencari bantuan</span></td>
+                <td class="compare-cell compare-cell-highlight"><i data-lucide="check" class="w-4 h-4 text-emerald"></i><span data-id="SOS satu tekanan dengan data vital jemaah" data-en="One-press SOS with vitals attached">SOS satu tekanan dengan data vital jemaah</span></td>
+              </tr>
+              <tr>
+                <td class="compare-row-label" data-id="Aksesibilitas" data-en="Accessibility">Aksesibilitas</td>
+                <td class="compare-cell"><i data-lucide="x" class="w-4 h-4 text-risk-red"></i><span data-id="Membutuhkan smartphone atau literasi aplikasi" data-en="Needs a smartphone or app literacy">Membutuhkan smartphone atau literasi aplikasi</span></td>
+                <td class="compare-cell compare-cell-highlight"><i data-lucide="check" class="w-4 h-4 text-emerald"></i><span data-id="Tanpa ponsel — bisa dipakai segala usia" data-en="No phone required — works for any age">Tanpa ponsel — bisa dipakai segala usia</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+     <section id="team" class="section-pad bg-graytint">
+  <div class="max-w-5xl mx-auto px-6 lg:px-8">
+    <div class="text-center mb-16" data-aos="fade-up">
+      <span class="eyebrow mx-auto"><span class="eyebrow-dot"></span><span data-id="Tim Kami" data-en="Our Team">Tim Kami</span></span>
+      <h2 class="section-title mt-5" data-id="Struktur Tim JagaNadi" data-en="JagaNadi Team Structure">Struktur Tim JagaNadi</h2>
+    </div>
+
+    <div class="flex justify-center mb-0" data-aos="fade-down" data-aos-duration="1000">
+      <div class="bg-emerald-dark text-white p-6 rounded-2xl shadow-lg w-full max-w-xs text-center border-b-4 border-gold z-10">
+        <i data-lucide="crown" class="w-8 h-8 mx-auto text-gold mb-2"></i>
+        <h3 class="font-bold text-lg">Weni Mustika Sari</h3>
+        <p class="text-gold font-semibold text-sm">CEO</p>
+        <p class="text-white/70 text-xs mt-3" data-id="Visi, misi, strategi, pendanaan, legal hukum" data-en="Vision, mission, strategy, funding, legal affairs">Visi, misi, strategi, pendanaan, legal hukum</p>
+      </div>
+    </div>
+
+    <div class="hidden md:flex justify-center -mt-4 mb-4">
+      <svg width="600" height="80" viewBox="0 0 600 80">
+        <line x1="300" y1="0" x2="300" y2="40" stroke="#07241D" stroke-width="4" class="line-draw" />
+        <line x1="100" y1="40" x2="500" y2="40" stroke="#07241D" stroke-width="4" class="line-draw" style="animation-delay: 1.2s;" />
+        <line x1="100" y1="40" x2="100" y2="80" stroke="#07241D" stroke-width="4" class="line-draw" style="animation-delay: 1.5s;" />
+        <line x1="300" y1="40" x2="300" y2="80" stroke="#07241D" stroke-width="4" class="line-draw" style="animation-delay: 1.5s;" />
+        <line x1="500" y1="40" x2="500" y2="80" stroke="#07241D" stroke-width="4" class="line-draw" style="animation-delay: 1.5s;" />
+      </svg>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-emerald-dark text-white p-6 rounded-2xl shadow-lg text-center border-b-4 border-gold" data-aos="fade-up" data-aos-delay="1800">
+        <i data-lucide="git-branch" class="w-8 h-8 mx-auto text-gold mb-2"></i>
+        <h3 class="font-bold text-sm">Zaneta Zaskiamelia Sofyan</h3>
+        <p class="text-gold font-semibold text-sm">CTO/CPO</p>
+        <p class="text-white/70 text-xs mt-3" data-id="Produk, teknologi, dan data" data-en="Product, technology, and data">Produk teknologi/data</p>
+      </div>
+      <div class="bg-emerald-dark text-white p-6 rounded-2xl shadow-lg text-center border-b-4 border-gold" data-aos="fade-up" data-aos-delay="1800">
+        <i data-lucide="trending-up" class="w-8 h-8 mx-auto text-gold mb-2"></i>
+        <h3 class="font-bold text-sm">Meliani Sri Rahayu</h3>
+        <p class="text-gold font-semibold text-sm">CMO/COO</p>
+        <p class="text-white/70 text-xs mt-3" data-id="Marketing, penjualan, dan operasional" data-en="Marketing, sales, and operations">Marketing, penjualan, operasional</p>
+      </div>
+      <div class="bg-emerald-dark text-white p-6 rounded-2xl shadow-lg text-center border-b-4 border-gold" data-aos="fade-up" data-aos-delay="1800">
+        <i data-lucide="laptop" class="w-8 h-8 mx-auto text-gold mb-2"></i>
+        <h3 class="font-bold text-sm">Tegar Bangkit Nugroho</h3>
+        <p class="text-gold font-semibold text-sm" data-id="Konsultan IT &amp; Teknologi" data-en="IT &amp; Technology Consultant">Konsultan IT &amp; Teknologi</p>
+        <p class="text-white/70 text-xs mt-3" data-id="Sistem informasi &amp; pengembangan infrastruktur teknologi" data-en="Information systems &amp; technology infrastructure development">Sistem informasi & pengembangan infrastruktur teknologi</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <!-- FAQ -->
+    <section class="section-pad bg-white">
+      <div class="max-w-3xl mx-auto px-6 lg:px-8">
+        <div class="text-center" data-aos="fade-up">
+          <span class="eyebrow mx-auto"><span class="eyebrow-dot"></span>FAQ</span>
+          <h2 class="section-title mt-5" data-id="Pertanyaan umum" data-en="Common questions">Pertanyaan umum</h2>
+        </div>
+
+        <div class="mt-10 faq-list" data-aos="fade-up" data-aos-delay="100">
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span data-id="Bagaimana JagaNadi mendeteksi heatstroke sebelum terjadi?" data-en="How does JagaNadi detect heat stroke before it happens?">Bagaimana JagaNadi mendeteksi heatstroke sebelum terjadi?</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-5 h-5"></i>
+            </button>
+            <div class="faq-answer">
+              <p data-id="JagaNadi terus memantau suhu kulit, detak jantung, dan gerakan, lalu mengolah data itu melalui model risiko yang menandai heat stress yang meningkat &mdash; sering kali sebelum jemaah merasakan sesuatu yang tidak biasa." data-en="JagaNadi continuously tracks skin temperature, heart rate, and movement, then runs that data through a risk model that flags rising heat stress &mdash; often before the pilgrim feels anything unusual.">JagaNadi continuously tracks skin temperature, heart rate, and movement, then runs that data through a risk model that flags rising heat stress — often before the pilgrim feels anything unusual.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span data-id="Apakah aman dan nyaman dipakai dalam waktu lama?" data-en="Is it safe and comfortable to wear for long periods?">Apakah aman dan nyaman dipakai dalam waktu lama?</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-5 h-5"></i>
+            </button>
+            <div class="faq-answer">
+              <p data-id="Ya. Gelang ini ringan, tersegel dari keringat dan air, serta dibuat tanpa sisi tajam atau tombol yang dapat mengiritasi kulit saat dipakai dalam waktu lama." data-en="Yes. The band is lightweight, sealed against sweat and water, and built with no sharp edges or buttons that could irritate the skin during extended wear.">Yes. The band is lightweight, sealed against sweat and water, and built with no sharp edges or buttons that could irritate the skin during extended wear.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span data-id="Berapa lama daya tahan baterainya?" data-en="How long does the battery last?">Berapa lama daya tahan baterainya?</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-5 h-5"></i>
+            </button>
+            <div class="faq-answer">
+              <p data-id="JagaNadi dirancang untuk bertahan minimal 7 hari dalam sekali pengisian, mencakup seluruh durasi operasional puncak ibadah haji." data-en="JagaNadi is designed to run for at least 7 days on a single charge, covering the full duration of peak Hajj activity.">JagaNadi is designed to run for a full day of pilgrimage activity on a single charge, with a quick top-up between uses.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span data-id="Apa yang terjadi saat tombol SOS ditekan?" data-en="What happens when the SOS button is pressed?">Apa yang terjadi saat tombol SOS ditekan?</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-5 h-5"></i>
+            </button>
+            <div class="faq-answer">
+              <p data-id="Peringatan langsung terkirim ke dashboard petugas yang terhubung, lengkap dengan data vital jemaah saat itu, sehingga tim respons dapat bertindak dalam waktu kurang dari satu menit." data-en="An alert is sent immediately to the connected officer dashboard with the pilgrim's current vitals, so a response team can act in under a minute.">An alert is sent immediately to the connected organizer dashboard with the pilgrim's live location and current vitals, so a response team can act right away.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span data-id="Apakah bisa bekerja tanpa smartphone atau koneksi internet?" data-en="Does it work without a smartphone or internet connection?">Apakah bisa bekerja tanpa smartphone atau koneksi internet?</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-5 h-5"></i>
+            </button>
+            <div class="faq-answer">
+              <p data-id="Ya. Perangkat ini berkomunikasi lewat mesh BLE lokal ke gateway terdekat, jadi tidak bergantung pada jemaah yang membawa ponsel atau punya sinyal seluler." data-en="Yes. The device communicates over a local BLE mesh to nearby gateways, so it doesn't depend on the pilgrim carrying a phone or having cellular signal.">Yes. The device communicates over a local BLE mesh to nearby gateways, so it doesn't depend on the pilgrim carrying a phone or having cellular signal.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span data-id="Bagaimana data kesehatan jemaah dijaga kerahasiaannya?" data-en="How is pilgrim health data kept private?">Bagaimana data kesehatan jemaah dijaga kerahasiaannya?</span>
+              <i data-lucide="chevron-down" class="faq-chevron w-5 h-5"></i>
+            </button>
+            <div class="faq-answer">
+              <p data-id="Data dikirim secara aman melalui jaringan terenkripsi dengan anonimisasi ID, lalu digunakan hanya untuk peringatan keselamatan real-time &mdash; tidak disimpan atau dibagikan di luar kebutuhan respons, sesuai UU Pelindungan Data Pribadi." data-en="Data is sent securely over an encrypted, anonymized channel and used only for real-time safety alerts &mdash; not stored or shared beyond what's needed to respond, in line with Indonesia's Personal Data Protection Law.">Data is transmitted securely to the organizer's monitoring system and used only for real-time safety alerts — not stored or shared beyond what's needed to respond.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section-pad bg-graytint">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="max-w-2xl mx-auto text-center" data-aos="fade-up">
+          <span class="eyebrow mx-auto"><span class="eyebrow-dot"></span><span data-id="Kontak" data-en="Contact">Kontak</span></span>
+          <h2 class="section-title mt-5" data-id="Mari bicarakan tentang pilot project" data-en="Let's talk about a pilot">Mari bicarakan tentang pilot project</h2>
+          <p class="section-lead mt-4 mx-auto" data-id="Untuk juri, investor, rumah sakit, dan penyelenggara Haji &amp; Umrah &mdash; kami ingin menunjukkan JagaNadi secara langsung." data-en="For judges, investors, hospitals, and Hajj &amp; Umrah organizers &mdash; we'd love to show you JagaNadi in action.">Untuk juri, investor, rumah sakit, dan penyelenggara Haji &amp; Umrah &mdash; kami ingin menunjukkan JagaNadi secara langsung.</p>
+        </div>
+
+        <div class="mt-14 grid lg:grid-cols-2 gap-8">
+          <!-- Contact card -->
+          <div class="contact-card" data-aos="fade-up">
+            <h3 class="font-display font-semibold text-xl text-emerald-dark" data-id="Hubungi kami langsung" data-en="Reach us directly">Hubungi kami langsung</h3>
+            <p class="text-ink/60 mt-2 text-sm" data-id="Kami biasanya membalas dalam 1 hari kerja." data-en="We typically respond within one business day.">Kami biasanya membalas dalam 1 hari kerja.</p>
+
+            <div class="mt-7 space-y-4">
+              <a href="mailto:jaganadisemesta@gmail.com" class="contact-link">
+                <span class="contact-link-icon"><i data-lucide="mail" class="w-[18px] h-[18px]"></i></span>
+                <span>
+                  <span class="contact-link-label" data-id="Email" data-en="Email">Email</span>
+                  <span class="contact-link-value">jaganadisemesta@gmail.com</span>
+                </span>
+              </a>
+              <a href="https://wa.me/6285715338556" target="_blank" rel="noopener" class="contact-link">
+                <span class="contact-link-icon"><i data-lucide="message-circle" class="w-[18px] h-[18px]"></i></span>
+                <span>
+                  <span class="contact-link-label">WhatsApp</span>
+                  <span class="contact-link-value">(+62)85715338556</span>
+                </span>
+              </a>
+              <a href="https://instagram.com/jaganadisemesta" target="_blank" rel="noopener" class="contact-link">
+                <span class="contact-link-icon">
+                  <!-- SVG Instagram langsung dengan ukuran w-[18px] h-[18px] sesuai bawaannya -->
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-[18px] h-[18px]">
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+                  </svg>
+                </span>
+                <span>
+                  <span class="contact-link-label">Instagram</span>
+                  <span class="contact-link-value">@jaganadisemesta</span>
+                </span>
+              </a>
+            </div>
+
+            <div class="map-frame mt-7">
+              <div class="map-grid" aria-hidden="true"></div>
+              <div class="map-pin"><i data-lucide="map-pin" class="w-5 h-5"></i></div>
+              <span class="map-label" data-id="Bogor, Indonesia" data-en="Bogor, Indonesia">Bogor, Indonesia</span>
+            </div>
+          </div>
+
+          <!-- Contact form -->
+          <div class="contact-form-card" data-aos="fade-up" data-aos-delay="100">
+            <!-- Ubah tag form menjadi seperti ini -->
+            <form id="waForm" class="space-y-5">
+              <!-- (Isi input tetap sama) -->
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="name" class="form-label" data-id="Nama lengkap" data-en="Full name">Nama lengkap</label>
+                  <input id="name" type="text" required class="form-input" data-placeholder-id="Nama Anda" data-placeholder-en="Your name" placeholder="Nama Anda" />
+                </div>
+                <div>
+                  <label for="org" class="form-label" data-id="Organisasi" data-en="Organization">Organisasi</label>
+                  <input id="org" type="text" class="form-input" data-placeholder-id="Rumah sakit, lembaga, kementerian…" data-placeholder-en="Hospital, fund, ministry…" placeholder="Rumah sakit, lembaga, kementerian…" />
+                </div>
+              </div>
+              <div>
+                <label for="email" class="form-label" data-id="Email" data-en="Email">Email</label>
+                <input id="email" type="email" required class="form-input" placeholder="anda@organisasi.com" />
+              </div>
+              <div>
+                <label for="message" class="form-label" data-id="Pesan" data-en="Message">Pesan</label>
+                <textarea id="message" rows="4" required class="form-input" data-placeholder-id="Ceritakan apa yang Anda butuhkan…" data-placeholder-en="Tell us what you're looking for…" placeholder="Ceritakan apa yang Anda butuhkan…"></textarea>
+              </div>
+              
+              <button type="submit" class="btn-primary w-full justify-center">
+                <span data-id="Kirim via WhatsApp" data-en="Send via WhatsApp">Kirim via WhatsApp</span> <i data-lucide="send" class="w-4 h-4"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <!-- FOOTER -->
+<footer class="bg-emerald-dark text-white/80 relative overflow-hidden">
+  <!-- Elemen SVG Background -->
+  <div class="absolute inset-0 z-0 opacity-15 pointer-events-none">
+    <img src="assets/images/footer-bg.svg" alt="" class="w-full h-full object-cover object-bottom" />
+  </div>
+
+  <!-- Konten Footer (Struktur Lengkap & Asli) -->
+  <div class="max-w-7xl mx-auto px-6 lg:px-8 py-16 relative z-10">
+    <div class="grid md:grid-cols-[2fr_1fr_1fr_1.2fr] gap-12">
+      
+      <!-- Kolom 1: Logo & Deskripsi -->
+      <div>
+<img src="assets/images/logo-full-light.svg" alt="JagaNadi" class="h-[60px] w-auto" loading="lazy" />
+        <p class="mt-5 text-sm leading-relaxed text-white/55 max-w-xs" data-id="Gelang pintar yang memberi jemaah Haji dan Umrah, petugas, serta tim medis peringatan dini sebelum heatstroke terjadi." data-en="An AI-powered wearable that gives Hajj and Umrah pilgrims, organizers, and medical teams an early warning before heat stroke happens.">An AI-powered wearable that gives Hajj and Umrah pilgrims, organizers, and medical teams an early warning before heat stroke happens.</p>
+        <div class="mt-6 flex items-center gap-3">
+          <a href="https://instagram.com/jaganadisemesta" target="_blank" rel="noopener" class="footer-social" aria-label="JagaNadi on Instagram">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+          </a>
+          <a href="https://wa.me/6285715338556" target="_blank" rel="noopener" class="footer-social" aria-label="JagaNadi on WhatsApp"><i data-lucide="message-circle" class="w-4 h-4"></i></a>
+          <a href="mailto:jaganadisemesta@gmail.com" class="footer-social" aria-label="Email JagaNadi"><i data-lucide="mail" class="w-4 h-4"></i></a>
+        </div>
+      </div>
+
+      <!-- Kolom 2: Quick Links -->
+      <div>
+        <h4 class="footer-heading" data-id="Tautan cepat" data-en="Quick links">Tautan cepat</h4>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li><a href="#home" class="footer-link" data-id="Beranda" data-en="Home">Beranda</a></li>
+          <li><a href="#about" class="footer-link" data-id="Tentang" data-en="About">Tentang</a></li>
+          <li><a href="#technology" class="footer-link" data-id="Teknologi" data-en="Technology">Teknologi</a></li>
+          <li><a href="#features" class="footer-link" data-id="Fitur" data-en="Features">Fitur</a></li>
+          <li><a href="#impact" class="footer-link" data-id="Dampak" data-en="Impact">Dampak</a></li>
+          <li><a href="#team" class="footer-link" data-id="Tim" data-en="Team">Tim</a></li>
+        </ul>
+      </div>
+
+      <!-- Kolom 3: Company -->
+      <div>
+        <h4 class="footer-heading" data-id="Perusahaan" data-en="Company">Perusahaan</h4>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li><a href="#contact" class="footer-link" data-id="Kontak" data-en="Contact">Kontak</a></li>
+          <li><a href="#" class="footer-link" data-id="Kebijakan privasi" data-en="Privacy policy">Kebijakan privasi</a></li>
+          <li><a href="#" class="footer-link" data-id="Ketentuan penggunaan" data-en="Terms of use">Ketentuan penggunaan</a></li>
+        </ul>
+      </div>
+
+      <!-- Kolom 4: Get in touch -->
+      <div>
+        <h4 class="footer-heading" data-id="Hubungi kami" data-en="Get in touch">Hubungi kami</h4>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li class="text-white/55">jaganadisemesta@gmail.com</li>
+          <li class="text-white/55">(+62)85715338556</li>
+          <li class="text-white/55" data-id="Bogor, Indonesia" data-en="Bogor, Indonesia">Bogor, Indonesia</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bagian Bawah -->
+    <div class="mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/40">
+      <p><span data-id="©" data-en="©">©</span> <span id="year"></span> JagaNadi. <span data-id="Hak cipta dilindungi." data-en="All rights reserved.">Hak cipta dilindungi.</span></p>
+      <p data-id="Dibangun untuk keselamatan setiap jemaah." data-en="Built for the safety of every pilgrim.">Dibangun untuk keselamatan setiap jemaah.</p>
+    </div>
+  </div>
+</footer>
+
+  <!-- Back to top -->
+  <button id="backToTop" aria-label="Back to top" data-aria-id="Kembali ke atas" data-aria-en="Back to top" class="back-to-top">
+    <i data-lucide="arrow-up" class="w-5 h-5"></i>
+  </button>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
